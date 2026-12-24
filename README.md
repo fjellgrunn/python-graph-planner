@@ -39,7 +39,11 @@ query and optional limits. It exposes paths, strategy, maximum inputs, logical
 rows and callback counts. It reveals no key values. `execute` additionally
 takes a reader and returns `{data,plan,stats}`. Defaults are five edges deep,
 500 rows and 32 reader calls. Hard limits are 10, 10000 and 10000 respectively.
-Query syntax matches the scalar subset of the Graph API. Aliases and key
+Direct execution accepts equality strings from the full field profile, including
+empty and long strings. Bound request bytes at ingress. Set the server limit
+`literals` to `"graph"` before forwarding a query to the existing [Graph API](https://github.com/fjellgrunn/graph-api/blob/main/docs/contract.md).
+Its wire protocol restricts string filters to 1–256 Unicode scalars like IDs.
+The default `"field"` mode retains the ID restriction only for keys. Aliases and key
 paths are checked against the domain. Children have a visible limit of 1–50
 (default 10), an offset up to one million and declared equality filters.
 

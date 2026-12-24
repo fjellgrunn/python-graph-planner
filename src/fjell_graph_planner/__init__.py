@@ -47,14 +47,14 @@ def _int(x: Any, low: int, high: int) -> bool:
     return (type(x) is int or (type(x) is float and x.is_integer())) and low <= x <= high
 
 
-def _scalar(x: Any) -> bool:
+def _scalar(x: Any, bounded: bool) -> bool:
     return (
         x is None
         or isinstance(x, bool)
         or _int(x, -9007199254740991, 9007199254740991)
         or (
             isinstance(x, str)
-            and 0 < len(x) <= 256
+            and (not bounded or 0 < len(x) <= 256)
             and not re.search(r"[\x00\ud800-\udfff]", x)
         )
     )
@@ -88,7 +88,12 @@ def _build(
     )
     if limits is None:
         limits = {}
-    _check(isinstance(limits, dict) and limits.keys() <= {"depth", "rows", "calls"}, "CONFIG")
+    _check(
+        isinstance(limits, dict) and limits.keys() <= {"depth", "rows", "calls", "literals"},
+        "CONFIG",
+    )
+    literals = limits.get("literals", "field")
+    _check(literals in ("field", "graph"), "CONFIG")
     rows, calls, depth = (
         limits.get("rows", 500),
         limits.get("calls", 32),
@@ -150,7 +155,7 @@ def _build(
             _int(limit, 1, 50)
             and _int(offset, 0, 1000000)
             and isinstance(where, dict)
-            and all(k in filters and _scalar(v) for k, v in where.items())
+            and all(k in filters and _scalar(v, literals == "graph") for k, v in where.items())
             and isinstance(expand, dict)
             and all(map(_name, expand))
         )

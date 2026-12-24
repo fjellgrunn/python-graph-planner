@@ -41,3 +41,24 @@ def test_partition():
             for offset in [0, 1]:
                 entries.update(where=where, offset=offset)
                 assert execute(d, c, q, reader) == execute(d, c, q, memory(d, data, allow))
+
+
+@pytest.mark.parametrize("value", ["", "a" * 257, "😀" * 256])
+def test_field_literal(value):
+    from fjell_graph_planner import PlannerError, explain
+
+    d = domain(load("ledger"))
+    rows = load("ledger-items")
+    c = load("ledger-readers")
+    q = load("ledger-query")
+    rows[2]["category"] = value
+    q["expand"]["statements"]["expand"]["entries"]["where"] = {"category": value}
+    with sqlite_reader(d, rows, lambda _: True) as reader:
+        out = execute(d, c, q, reader)
+    page = out["data"]["edges"]["statements"]["nodes"][0]["edges"]["entries"]
+    assert [n["key"]["pk"] for n in page["nodes"]] == [0]
+    if len(value) == 256:
+        explain(d, c, q, {"literals": "graph"})
+    else:
+        with pytest.raises(PlannerError, match="QUERY"):
+            explain(d, c, q, {"literals": "graph"})
