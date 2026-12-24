@@ -1,6 +1,6 @@
 # Working on python-graph-planner
 
-Plan bounded graph reads and batch requests against declared storage capabilities. This is a source preview. Read the [README](README.md) and
+Plan bounded graph reads and batch requests against declared storage capabilities. This is a source release. Read the [README](README.md) and
 [playbook](docs/playbooks.md). Use only local synthetic data for checks.
 A projection is insufficient for a replacement. Preserve typed IDs, including
 zero, immediate-parent-first containment and independent references. Never

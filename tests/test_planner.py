@@ -120,3 +120,35 @@ def test_wrong_route():
                 m.allow, lambda req: [wrong] if req["step"]["kind"] == "entry" else m.read(req)
             ),
         )
+
+
+def test_one_snapshot_per_query():
+    c = load("ledger-readers")
+    edges = c["sources"]["account"]["edges"]
+    edges["recent"] = edges["statements"]
+    edge = {"select": ["status"], "limit": 1}
+    query = {"root": q["root"], "select": [], "expand": {"recent": edge, "statements": edge}}
+    base = memory(d, rows, lambda _: True)
+
+    def changing(req):
+        result = base.read(req)
+        if req["step"]["path"] == "$.statements":
+            result[0]["status"] = "closed"
+        return result
+
+    ok = execute(d, c, query, base)
+    assert ok["data"]["edges"]["recent"] == ok["data"]["edges"]["statements"]
+    with pytest.raises(PlannerError, match="READER"):
+        execute(d, c, query, Reader(base.allow, changing))
+
+
+def test_paged_parent_is_reused():
+    query = load("ledger-query")
+    query["expand"]["statements"]["expand"]["entries"]["expand"] = {
+        "statement": {"select": ["status"]}
+    }
+    out = execute(d, config, query, memory(d, rows, lambda _: True))
+    assert out["stats"]["calls"] == 3
+    assert out["stats"]["reused"] == 2
+    children = out["data"]["edges"]["statements"]["nodes"][0]["edges"]["entries"]["nodes"]
+    assert children[1]["edges"]["statement"]["nodes"][0]["fields"]["status"] == "open"

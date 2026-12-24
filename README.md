@@ -5,7 +5,7 @@ selection before the first reader call. Split distinct keys into
 storage-sized batches, page children per owner and measure actual work.
 The same Cup and Ledger queries are checked against the existing Graph API.
 
-**Source preview** · [Specification](https://github.com/fjellgrunn/specification) · [Conformance](https://github.com/fjellgrunn/conformance) · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md) · [TypeScript](https://github.com/fjellgrunn/graph-planner) · [Rust](https://github.com/fjellgrunn/rust-graph-planner)
+**Source release 0.1.0** · [Specification](https://github.com/fjellgrunn/specification) · [Conformance](https://github.com/fjellgrunn/conformance) · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md) · [TypeScript](https://github.com/fjellgrunn/graph-planner) · [Rust](https://github.com/fjellgrunn/rust-graph-planner)
 
 ## Run locally
 
@@ -32,7 +32,11 @@ with sqlite_reader(d, rows, allow) as reader:
 statements with five entries each, and follows each entry's merchant. The
 upper bound is 26 rows (1 + 3 + 2 × 6 + 10) including page lookahead. On the
 shared fixture four calls return five rows. The second entry reuses the
-merchant. Reuse lasts only for this execution.
+merchant. A keyed lookup can also reuse a complete Item returned on a child
+page. If overlapping reads return different data for one identity, the
+request fails with `READER`. Object member order does not affect this check.
+Reuse lasts only for this execution. Use a consistent storage snapshot even
+when a query never sees the same key twice.
 
 `explain` accepts a validated domain, [reader configuration](fixtures/ledger-readers.json),
 query and optional limits. It exposes paths, strategy, maximum inputs, logical

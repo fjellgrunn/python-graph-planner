@@ -284,6 +284,9 @@ def execute(
                 )
                 bucket = found[identity(owner)]
                 _check(len(bucket) < cap, "READER")
+                # Reuse complete Items from child pages and reject a mixed snapshot.
+                _check(t not in memo or memo[t] == [row], "READER")
+                memo[t] = [row]
                 seen.add(t)
                 bucket.append(row)
                 stats["rows"] += 1
