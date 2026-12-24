@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "team": {
+      "parents": [],
+      "fields": [
+        "name"
+      ]
+    },
+    "season": {
+      "parents": [
+        "team"
+      ],
+      "fields": [
+        "division"
+      ],
+      "edges": {
+        "team": {
+          "kind": "parent",
+          "target": "team"
+        }
+      }
+    },
+    "player": {
+      "parents": [],
+      "fields": [
+        "name"
+      ]
+    },
+    "registration": {
+      "parents": [
+        "season",
+        "team"
+      ],
+      "fields": [
+        "shirt",
+        "position",
+        "start",
+        "end"
+      ],
+      "edges": {
+        "player": {
+          "kind": "ref",
+          "ref": "player",
+          "target": "player"
+        },
+        "season": {
+          "kind": "parent",
+          "target": "season"
+        }
+      }
+    },
+    "match": {
+      "parents": [],
+      "fields": [
+        "kickoff"
+      ],
+      "edges": {
+        "home": {
+          "kind": "ref",
+          "ref": "home",
+          "target": "team"
+        },
+        "away": {
+          "kind": "ref",
+          "ref": "away",
+          "target": "team"
+        },
+        "appearances": {
+          "kind": "children",
+          "target": "appearance"
+        }
+      }
+    },
+    "appearance": {
+      "parents": [
+        "match"
+      ],
+      "fields": [
+        "shirt",
+        "goals"
+      ],
+      "edges": {
+        "registration": {
+          "kind": "ref",
+          "ref": "registration",
+          "target": "registration"
+        }
+      }
+    }
+  },
+  "adapters": {
+    "team": {
+      "engine": "sql",
+      "batch": 32,
+      "page": "partition"
+    },
+    "season": {
+      "engine": "sql",
+      "batch": 32,
+      "page": "partition"
+    },
+    "player": {
+      "engine": "document",
+      "batch": 10,
+      "page": "each"
+    },
+    "registration": {
+      "engine": "sql",
+      "batch": 32,
+      "page": "partition"
+    },
+    "match": {
+      "engine": "sql",
+      "batch": 32,
+      "page": "partition"
+    },
+    "appearance": {
+      "engine": "sql",
+      "batch": 32,
+      "page": "partition"
+    }
+  }
+}

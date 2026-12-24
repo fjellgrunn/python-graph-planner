@@ -1,0 +1,622 @@
+{
+  "key": {
+    "kt": "match",
+    "pk": "m42"
+  },
+  "fields": {
+    "kickoff": "2026-06-14T14:00:00.000Z"
+  },
+  "edges": {
+    "home": {
+      "nodes": [
+        {
+          "key": {
+            "kt": "team",
+            "pk": "harbor"
+          },
+          "fields": {
+            "name": "Harbor FC"
+          },
+          "edges": {}
+        }
+      ],
+      "nextOffset": null
+    },
+    "away": {
+      "nodes": [
+        {
+          "key": {
+            "kt": "team",
+            "pk": "summit"
+          },
+          "fields": {
+            "name": "Summit FC"
+          },
+          "edges": {}
+        }
+      ],
+      "nextOffset": null
+    },
+    "appearances": {
+      "nodes": [
+        {
+          "key": {
+            "kt": "appearance",
+            "pk": 0,
+            "loc": [
+              {
+                "kt": "match",
+                "lk": "m42"
+              }
+            ]
+          },
+          "fields": {
+            "shirt": 7,
+            "goals": 1
+          },
+          "edges": {
+            "registration": {
+              "nodes": [
+                {
+                  "key": {
+                    "kt": "registration",
+                    "pk": 0,
+                    "loc": [
+                      {
+                        "kt": "season",
+                        "lk": "2026"
+                      },
+                      {
+                        "kt": "team",
+                        "lk": "harbor"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "position": "Forward"
+                  },
+                  "edges": {
+                    "player": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "player",
+                            "pk": "p7"
+                          },
+                          "fields": {
+                            "name": "Mina Solberg"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    },
+                    "season": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "season",
+                            "pk": "2026",
+                            "loc": [
+                              {
+                                "kt": "team",
+                                "lk": "harbor"
+                              }
+                            ]
+                          },
+                          "fields": {
+                            "division": "Open"
+                          },
+                          "edges": {
+                            "team": {
+                              "nodes": [
+                                {
+                                  "key": {
+                                    "kt": "team",
+                                    "pk": "harbor"
+                                  },
+                                  "fields": {
+                                    "name": "Harbor FC"
+                                  },
+                                  "edges": {}
+                                }
+                              ],
+                              "nextOffset": null
+                            }
+                          }
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                }
+              ],
+              "nextOffset": null
+            }
+          }
+        },
+        {
+          "key": {
+            "kt": "appearance",
+            "pk": 1,
+            "loc": [
+              {
+                "kt": "match",
+                "lk": "m42"
+              }
+            ]
+          },
+          "fields": {
+            "shirt": 1,
+            "goals": 0
+          },
+          "edges": {
+            "registration": {
+              "nodes": [
+                {
+                  "key": {
+                    "kt": "registration",
+                    "pk": 1,
+                    "loc": [
+                      {
+                        "kt": "season",
+                        "lk": "2026"
+                      },
+                      {
+                        "kt": "team",
+                        "lk": "harbor"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "position": "Keeper"
+                  },
+                  "edges": {
+                    "player": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "player",
+                            "pk": "p8"
+                          },
+                          "fields": {
+                            "name": "Jon Dahl"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    },
+                    "season": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "season",
+                            "pk": "2026",
+                            "loc": [
+                              {
+                                "kt": "team",
+                                "lk": "harbor"
+                              }
+                            ]
+                          },
+                          "fields": {
+                            "division": "Open"
+                          },
+                          "edges": {
+                            "team": {
+                              "nodes": [
+                                {
+                                  "key": {
+                                    "kt": "team",
+                                    "pk": "harbor"
+                                  },
+                                  "fields": {
+                                    "name": "Harbor FC"
+                                  },
+                                  "edges": {}
+                                }
+                              ],
+                              "nextOffset": null
+                            }
+                          }
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                }
+              ],
+              "nextOffset": null
+            }
+          }
+        },
+        {
+          "key": {
+            "kt": "appearance",
+            "pk": 2,
+            "loc": [
+              {
+                "kt": "match",
+                "lk": "m42"
+              }
+            ]
+          },
+          "fields": {
+            "shirt": 9,
+            "goals": 1
+          },
+          "edges": {
+            "registration": {
+              "nodes": [
+                {
+                  "key": {
+                    "kt": "registration",
+                    "pk": 2,
+                    "loc": [
+                      {
+                        "kt": "season",
+                        "lk": "2026"
+                      },
+                      {
+                        "kt": "team",
+                        "lk": "harbor"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "position": "Midfield"
+                  },
+                  "edges": {
+                    "player": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "player",
+                            "pk": "p9"
+                          },
+                          "fields": {
+                            "name": "Liv Fosse"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    },
+                    "season": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "season",
+                            "pk": "2026",
+                            "loc": [
+                              {
+                                "kt": "team",
+                                "lk": "harbor"
+                              }
+                            ]
+                          },
+                          "fields": {
+                            "division": "Open"
+                          },
+                          "edges": {
+                            "team": {
+                              "nodes": [
+                                {
+                                  "key": {
+                                    "kt": "team",
+                                    "pk": "harbor"
+                                  },
+                                  "fields": {
+                                    "name": "Harbor FC"
+                                  },
+                                  "edges": {}
+                                }
+                              ],
+                              "nextOffset": null
+                            }
+                          }
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                }
+              ],
+              "nextOffset": null
+            }
+          }
+        },
+        {
+          "key": {
+            "kt": "appearance",
+            "pk": 3,
+            "loc": [
+              {
+                "kt": "match",
+                "lk": "m42"
+              }
+            ]
+          },
+          "fields": {
+            "shirt": 7,
+            "goals": 1
+          },
+          "edges": {
+            "registration": {
+              "nodes": [
+                {
+                  "key": {
+                    "kt": "registration",
+                    "pk": 0,
+                    "loc": [
+                      {
+                        "kt": "season",
+                        "lk": "2026"
+                      },
+                      {
+                        "kt": "team",
+                        "lk": "summit"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "position": "Forward"
+                  },
+                  "edges": {
+                    "player": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "player",
+                            "pk": "p11"
+                          },
+                          "fields": {
+                            "name": "Eli Nord"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    },
+                    "season": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "season",
+                            "pk": "2026",
+                            "loc": [
+                              {
+                                "kt": "team",
+                                "lk": "summit"
+                              }
+                            ]
+                          },
+                          "fields": {
+                            "division": "Open"
+                          },
+                          "edges": {
+                            "team": {
+                              "nodes": [
+                                {
+                                  "key": {
+                                    "kt": "team",
+                                    "pk": "summit"
+                                  },
+                                  "fields": {
+                                    "name": "Summit FC"
+                                  },
+                                  "edges": {}
+                                }
+                              ],
+                              "nextOffset": null
+                            }
+                          }
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                }
+              ],
+              "nextOffset": null
+            }
+          }
+        },
+        {
+          "key": {
+            "kt": "appearance",
+            "pk": 4,
+            "loc": [
+              {
+                "kt": "match",
+                "lk": "m42"
+              }
+            ]
+          },
+          "fields": {
+            "shirt": 1,
+            "goals": 0
+          },
+          "edges": {
+            "registration": {
+              "nodes": [
+                {
+                  "key": {
+                    "kt": "registration",
+                    "pk": 1,
+                    "loc": [
+                      {
+                        "kt": "season",
+                        "lk": "2026"
+                      },
+                      {
+                        "kt": "team",
+                        "lk": "summit"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "position": "Keeper"
+                  },
+                  "edges": {
+                    "player": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "player",
+                            "pk": "p12"
+                          },
+                          "fields": {
+                            "name": "Ola Vik"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    },
+                    "season": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "season",
+                            "pk": "2026",
+                            "loc": [
+                              {
+                                "kt": "team",
+                                "lk": "summit"
+                              }
+                            ]
+                          },
+                          "fields": {
+                            "division": "Open"
+                          },
+                          "edges": {
+                            "team": {
+                              "nodes": [
+                                {
+                                  "key": {
+                                    "kt": "team",
+                                    "pk": "summit"
+                                  },
+                                  "fields": {
+                                    "name": "Summit FC"
+                                  },
+                                  "edges": {}
+                                }
+                              ],
+                              "nextOffset": null
+                            }
+                          }
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                }
+              ],
+              "nextOffset": null
+            }
+          }
+        },
+        {
+          "key": {
+            "kt": "appearance",
+            "pk": 5,
+            "loc": [
+              {
+                "kt": "match",
+                "lk": "m42"
+              }
+            ]
+          },
+          "fields": {
+            "shirt": 10,
+            "goals": 0
+          },
+          "edges": {
+            "registration": {
+              "nodes": [
+                {
+                  "key": {
+                    "kt": "registration",
+                    "pk": 2,
+                    "loc": [
+                      {
+                        "kt": "season",
+                        "lk": "2026"
+                      },
+                      {
+                        "kt": "team",
+                        "lk": "summit"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "position": "Midfield"
+                  },
+                  "edges": {
+                    "player": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "player",
+                            "pk": "p13"
+                          },
+                          "fields": {
+                            "name": "Ida Lund"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    },
+                    "season": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "season",
+                            "pk": "2026",
+                            "loc": [
+                              {
+                                "kt": "team",
+                                "lk": "summit"
+                              }
+                            ]
+                          },
+                          "fields": {
+                            "division": "Open"
+                          },
+                          "edges": {
+                            "team": {
+                              "nodes": [
+                                {
+                                  "key": {
+                                    "kt": "team",
+                                    "pk": "summit"
+                                  },
+                                  "fields": {
+                                    "name": "Summit FC"
+                                  },
+                                  "edges": {}
+                                }
+                              ],
+                              "nextOffset": null
+                            }
+                          }
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                }
+              ],
+              "nextOffset": null
+            }
+          }
+        }
+      ],
+      "nextOffset": null
+    }
+  }
+}

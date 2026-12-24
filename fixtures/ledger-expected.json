@@ -1,0 +1,112 @@
+{
+  "key": {
+    "kt": "account",
+    "pk": "acct-7"
+  },
+  "fields": {
+    "label": "Travel"
+  },
+  "edges": {
+    "statements": {
+      "nodes": [
+        {
+          "key": {
+            "kt": "statement",
+            "pk": "2026-11",
+            "loc": [
+              {
+                "kt": "account",
+                "lk": "acct-7"
+              }
+            ]
+          },
+          "fields": {
+            "status": "open"
+          },
+          "edges": {
+            "entries": {
+              "nodes": [
+                {
+                  "key": {
+                    "kt": "entry",
+                    "pk": 0,
+                    "loc": [
+                      {
+                        "kt": "statement",
+                        "lk": "2026-11"
+                      },
+                      {
+                        "kt": "account",
+                        "lk": "acct-7"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "amountMinor": -1250,
+                    "currency": "USD"
+                  },
+                  "edges": {
+                    "merchant": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "merchant",
+                            "pk": "m-9"
+                          },
+                          "fields": {
+                            "name": "North Pier Books"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                },
+                {
+                  "key": {
+                    "kt": "entry",
+                    "pk": 1,
+                    "loc": [
+                      {
+                        "kt": "statement",
+                        "lk": "2026-11"
+                      },
+                      {
+                        "kt": "account",
+                        "lk": "acct-7"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "amountMinor": -2300,
+                    "currency": "USD"
+                  },
+                  "edges": {
+                    "merchant": {
+                      "nodes": [
+                        {
+                          "key": {
+                            "kt": "merchant",
+                            "pk": "m-9"
+                          },
+                          "fields": {
+                            "name": "North Pier Books"
+                          },
+                          "edges": {}
+                        }
+                      ],
+                      "nextOffset": null
+                    }
+                  }
+                }
+              ],
+              "nextOffset": null
+            }
+          }
+        }
+      ],
+      "nextOffset": null
+    }
+  }
+}
