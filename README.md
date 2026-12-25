@@ -1,4 +1,10 @@
+[![Fjell Graph Planner · Python. Plan reads across relationships.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-graph-planner.jpg)](https://getfjell.com/graph-planner.html?language=python)
+
+[Field guide](https://getfjell.com/graph-planner.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-graph-planner) · [Connections](https://getfjell.com/architecture.html?language=python#part-graph-planner) · [Playbook](https://github.com/fjellgrunn/python-graph-planner/blob/0cf429db782b90098da6253f0b58ca247ef30eb2/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell Graph Planner · Python
+
+> Estimate the work behind a graph query. Increase a nested limit until the plan exceeds the budget before any records are read.
 
 Budget a [Fjell Graph API](https://github.com/fjellgrunn/graph-api)
 selection before the first reader call. Split distinct keys into
