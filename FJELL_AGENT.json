@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-graph-planner",
+  "title": "Read planning",
+  "role": "graph-planner",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-graph-planner",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "fjell_graph_planner/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A short query can require many reads. Put an upper bound on work before any remote reader sees a key.",
+    "skip": "A known, bounded point query with one storage call needs no separate planning stage.",
+    "boundary": "A bound on planned keys cannot guarantee database latency. The reader must also enforce authorization and its own fan-out limits."
+  },
+  "integration": {
+    "surface": [
+      "explain",
+      "execute",
+      "memory",
+      "Reader"
+    ],
+    "approach": "Use the memory reference and a counting implementation of the reader protocol. Check the explain result before dispatch and compare the executed result, including empty pages and hidden children.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Explain a query for three parents, each with a child page and a shared reference. Count unique targets and inspect planned batches against the adapter limit.",
+    "accept": "Every batch fits the limit, and each parent keeps its own offset and page size. Compare the result with an in-memory reference.",
+    "reject": "Set the expansion budget below the planned cost. Require rejection before the first callback and record the zero count.",
+    "report": "Include planned and observed counts, the page for each parent, and what happened when the limit was lowered."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-graph-planner",
+    "revision": "0cf429db782b90098da6253f0b58ca247ef30eb2",
+    "referenceVersion": "0.1.0",
+    "path": "tests/test_planner.py",
+    "sha256": "1145329f00c3d47c959d3e58fdd46bb13ddd99ae9999d35a637aa20e49f27dea",
+    "url": "https://github.com/fjellgrunn/python-graph-planner/blob/0cf429db782b90098da6253f0b58ca247ef30eb2/tests/test_planner.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_planner.py"
+    ]
+  },
+  "related": [
+    "python-graph-api",
+    "python-contracts"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
