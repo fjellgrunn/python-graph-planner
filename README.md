@@ -1,15 +1,24 @@
-[![Fjell Graph Planner · Python. Plan reads across relationships.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-graph-planner.jpg)](https://getfjell.com/graph-planner.html?language=python)
+# fjell-graph-planner · Python
 
-[Field guide](https://getfjell.com/graph-planner.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-graph-planner) · [Connections](https://getfjell.com/architecture.html?language=python#part-graph-planner) · [Playbook](https://github.com/fjellgrunn/python-graph-planner/blob/0cf429db782b90098da6253f0b58ca247ef30eb2/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Inspect the read plan for a selection and reject requests over budget. Execute accepted plans against a reader with declared capabilities.
 
-# Fjell Graph Planner · Python
+[Source release 0.1.0](https://github.com/fjellgrunn/python-graph-planner/tree/0cf429db782b90098da6253f0b58ca247ef30eb2) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Estimate the work behind a graph query. Increase a nested limit until the plan exceeds the budget before any records are read.
+## Estimate the number of reads
 
-Budget a [Fjell Graph API](https://github.com/fjellgrunn/graph-api)
-selection before the first reader call. Split distinct keys into
-storage-sized batches, page children per owner and measure actual work.
-The same Cup and Ledger queries are checked against the existing Graph API.
+An account can have many statements. A request for ten entries per statement needs a separate limit for each parent. Compare one read per statement with a batched reader. Reject a plan that exceeds the configured budget before running it.
+
+**Public API** · `explain`, `execute`, `memory`, `Reader`
+
+## Install in an application
+
+Use Python 3.11 or later with Git. Run this in a virtual environment.
+
+```sh
+python -m pip install 'fjell-graph-planner @ git+https://github.com/fjellgrunn/python-graph-planner@0cf429db782b90098da6253f0b58ca247ef30eb2'
+```
+
+[API reference](https://getfjell.com/graph-planner.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-graph-planner) · [Dependencies](https://getfjell.com/architecture.html?language=python#part-graph-planner)
 
 **Source release 0.1.0** · [Specification](https://github.com/fjellgrunn/specification) · [Conformance](https://github.com/fjellgrunn/conformance) · [Playbook](docs/playbooks.md) · [Agent guide](AGENTS.md) · [TypeScript](https://github.com/fjellgrunn/graph-planner) · [Rust](https://github.com/fjellgrunn/rust-graph-planner)
 
@@ -81,7 +90,5 @@ Use server-side timeouts, body bounds and storage metrics. The in-memory
 reader illustrates the protocol. Declaring a SQL strategy alone makes no
 database connection. See the [Python SQLite reader](https://github.com/fjellgrunn/python-graph-planner/blob/main/src/fjell_graph_planner/sqlite.py)
 for a running partitioned implementation.
-
-
 
 The synthetic Cup and Ledger records are adapted from [example-team](https://github.com/fjellgrunn/example-team/tree/785acd728d555d5a5e91841f5bb22b3ba64e72cc/fixtures) under Apache-2.0.
